@@ -1,0 +1,12 @@
+node_modules/
+.openai/
+.env
+.env.*
+.DS_Store
+outreach-working-*.json
+reviewed-*.json
+*.csv
+*.xlsx
+*.zip
+*.docx
+*.pdf

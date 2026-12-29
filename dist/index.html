@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Outreach Desk | Community reports</title>
+<style>:root{
+ --ink:#142e2b;--muted:#536a65;--line:#dce5e1;--main:#08614f;--panel:#0b473d;--dim:#f6f8f7;
+ font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ color:var(--ink);background:var(--dim);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box;min-width:0}
+body,h1,h2,h3,h4,p,dl,dd{margin:0}
+h1,h2,h3,h4,.brand{line-height:1.2;letter-spacing:-.035em}
+h1{font-size:clamp(1.85rem,3vw,2.4rem);font-weight:680;letter-spacing:-.045em}
+h2{font-size:1.3rem}h3{font-size:1.6rem}h4{font-size:1.06rem;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit;line-height:1.35}
+button,input,select,textarea,.search{border:1px solid #cbd9d4;border-radius:9px;background:white;padding:10px 13px;min-height:44px}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.93rem;transition:background .13s,color .13s}
+button:hover{background:#edf5f1}
+button:disabled{opacity:.56;cursor:default}
+:focus-visible,.search:focus-within{outline:3px solid #20947b;outline-offset:2px}
+svg{display:inline-block;flex:none;vertical-align:middle}
+[hidden],#printArea{display:none!important}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(100%)}
+.wrap{width:min(1140px,91.2%);margin-inline:auto}
+.primary{background:var(--main);color:white;border-color:var(--main);padding-inline:18px;box-shadow:0 2px 3px #0d544313}
+.primary:hover{background:#064b3e}
+.subtle,.round,.link{background:transparent;border-color:transparent}
+.link{color:var(--main);padding:2px 3px;min-height:25px;border-radius:4px;font-size:.9rem}
+.link:hover{background:transparent;text-decoration:underline}
+.round{width:42px;height:42px;border-radius:50%;padding:0}
+.round svg{height:22px;width:22px}
+.danger{color:#a83933;border-color:transparent;margin-right:auto}
+.danger:hover{background:#fbefec}
+.mast{background:#fff;border-bottom:1px solid var(--line)}
+.nav,.brand,nav,.tools,.titlebar,#mode,.filters,.search,.fine,.subject,footer,footer span,.dataset,.actions,.modalTop,.modalFoot{display:flex;align-items:center}
+.nav{gap:54px}
+.brand{font-size:1.27rem;gap:10px;font-weight:720;letter-spacing:-.045em;white-space:nowrap}
+nav{gap:20px}
+nav button{min-height:74px;color:var(--muted);border:0;border-radius:0;background:transparent;padding:0 8px}
+nav button[aria-current]{box-shadow:inset 0 -3px 0 var(--main);color:var(--main)}
+.tools{margin-left:auto;gap:6px;color:#364f4a}
+.titlebar,.fine,footer,.modalTop,#filterMessage{justify-content:space-between;gap:16px}
+.titlebar{margin:35px 0 24px}
+#mode{gap:12px;margin-top:8px;flex-wrap:wrap}
+.sample,.my{display:inline-flex;align-items:center;border-radius:6px;font-size:.84rem;font-weight:600;padding:3px 9px;color:#85540b;background:#feefd4}
+.my{color:#11634d;background:#dfefe9}
+#mode .link{font-weight:550}
+#stats{background:var(--panel);color:white;display:grid;grid-template-columns:1fr 1fr 1.07fr 1.6fr;border-radius:17px;align-items:center;padding:25px 0;margin-bottom:26px}
+.stat,.bars{padding-inline:clamp(18px,2.15vw,32px)}
+.stat+.stat,.bars{border-left:1px solid #ffffff32}
+.stat>div,.bars>div:first-child{font-size:.94rem;color:#e3f2ed;font-weight:500}
+.stat strong{display:block;font-size:clamp(1.65rem,2.7vw,2.32rem);font-weight:600;letter-spacing:-.03em;line-height:1.18;margin:7px 0;overflow-wrap:anywhere}
+small{display:block;font-size:.84rem;color:var(--muted);font-weight:400}
+#stats small{color:#badbd0}
+.bars{display:grid;gap:7px}
+.bars>div:first-child{margin-bottom:3px}
+.bar{display:grid;align-items:center;grid-template-columns:7.2rem auto minmax(32px,max-content);gap:9px;color:#d9ede6;font-size:.83rem}
+.bar b{text-align:right;color:white;font-weight:560}
+.track{display:block;border-radius:12px;overflow:hidden;background:#ffffff1e;height:8px}
+.track span{display:block;background:#99e6b4;height:100%;border-radius:12px}
+.bar:nth-child(3) .track span{background:#8bd3df}
+.bar:nth-child(4) .track span{background:#ffd180}
+.filters{gap:12px;margin:0 0 16px}
+.search{gap:10px;padding:0 14px;flex:1;max-width:375px;color:var(--muted);margin-right:auto}
+.search input{width:100%;min-height:42px;padding:0;border:none;outline:none;background:none;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#72837e}
+select{
+ appearance:none;max-width:220px;padding-right:36px;font-weight:500;font-size:.93rem;text-overflow:ellipsis;
+ background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2334534c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center
+}
+#export{color:var(--main)}
+#filterMessage{display:flex;align-items:center;margin:0 4px 12px;font-size:.92rem;color:var(--muted)}
+.sheet,.group,.empty{border:1px solid var(--line);background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 3px #102a241f}
+.sheet{box-shadow:0 2px 3px #102a2406}
+.columns,.report{display:grid;align-items:center;grid-template-columns:minmax(220px,2.4fr) 1fr .9fr .9fr 1fr;gap:20px;width:100%;text-align:left;padding:16px 24px}
+.columns{font-size:.84rem;font-weight:600;color:var(--muted);background:#f0f4f2;padding-block:13px}
+.report{font-weight:400;line-height:1.4;border:0;border-top:1px solid #e5ebe8;border-radius:0;font-size:.96rem;overflow-wrap:anywhere}
+.report:hover{background:#f4faf7}
+.report:focus-visible{outline-offset:-3px}
+.subject{gap:14px}
+.subject strong{display:block;font-weight:615;font-size:1rem;letter-spacing:-.012em}
+.subject small{margin-top:3px;font-size:.875rem}
+.date,.region{color:#3f5650}
+.num{font-variant-numeric:tabular-nums;text-align:right;padding-right:14%;font-weight:600}
+.art{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:11px;background:#eef2f0;color:#3e615a;flex-shrink:0}
+.art svg{width:22px;height:22px}
+.a0{background:#dcf4ec;color:#00765d}.a1{background:#ede8fc;color:#6556a8}
+.a2{background:#def0fc;color:#246499}.a3{background:#ffecd9;color:#b65a20}
+.a4{background:#e8f1d2;color:#56821a}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:18px;font-weight:550;justify-self:start;white-space:nowrap;font-size:.87rem}
+.pill svg{width:15px;height:15px;stroke-width:2.1}
+.ok{color:#116548;background:#e2f5eb}.pending{background:#fff1d9;color:#885410}
+.fine,footer,.scope{color:var(--muted);font-size:.875rem}
+.fine{margin:16px 2px 0}
+footer{margin:32px 0 26px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+footer span{gap:7px;flex-wrap:wrap}
+.scope{margin-bottom:12px;overflow-wrap:anywhere}
+.small,.hint{font-size:.9rem;color:var(--muted)}
+.pair,.formGrid,dl{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.empty{padding:56px 18px;text-align:center}
+.empty>svg{width:35px;height:35px;color:var(--main);margin-bottom:14px}
+.empty p{color:var(--muted);margin:8px auto 20px;max-width:450px}
+.group{padding:22px;box-shadow:none}
+.group h2{font-size:1.15rem;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:.97rem;overflow-wrap:anywhere}
+td,th{padding:12px 0;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:.875rem;color:var(--muted)}
+th:first-child,td:first-child{text-align:left;padding-right:12px}
+td:first-child{width:47%}
+tr:last-child td{border-bottom:0}
+.notes{margin-top:16px}.notes p{margin-bottom:10px}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;box-shadow:0 18px 70px #021d1945;padding:0;width:min(94%,520px);max-height:92dvh;color:var(--ink);border-radius:18px;overscroll-behavior:contain}
+dialog.large{width:min(94%,685px)}
+dialog::backdrop{background:#071e1a85}
+.modalTop,.modalFoot{position:sticky;z-index:2;background:white}
+.modalTop{top:0;padding:13px 18px 13px 24px;border-bottom:1px solid var(--line)}
+.modalFoot{bottom:0;padding:15px 24px;border-top:1px solid var(--line);gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.inside{padding:20px 24px 24px;overflow-wrap:anywhere}
+.inside>p+p,.inside>h4,.inside>.hint,.actions,.exports,.checkRow{margin-top:17px}
+.inside>h4:first-child{margin-top:0}
+.inside h4+p{margin-top:6px}
+.inside p{line-height:1.55}
+.actions{gap:10px;flex-wrap:wrap}
+.exports{display:grid;gap:10px}
+.exports button{justify-content:start;padding:13px 17px;gap:12px}
+#dialogTitle{outline:0}
+label{font-size:.915rem;font-weight:600}
+label small{display:inline}
+label input:not([type=checkbox]),label select,textarea{display:block;width:100%;max-width:none;font-weight:400;margin-top:6px;font-size:1rem}
+label input[type=date]{appearance:none;min-width:0}
+label input:disabled,label select:disabled{background-color:#eff3f0;color:#83938e}
+.search input[type=search]{margin-top:0}
+.notice,.checkRow{background:#edf6f2;color:#235245;border-radius:10px;font-size:.94rem;padding:14px 16px;line-height:1.45}
+.notice{margin-bottom:18px}
+textarea{resize:vertical}
+.formGrid{gap:17px}.wide{grid-column:1/-1}
+.tick,.checkRow{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:450}
+.tick{margin-top:9px;font-size:.875rem;gap:8px}
+input[type=checkbox]{flex:none;margin:1px 0;min-height:18px;width:18px;height:18px;accent-color:var(--main);cursor:pointer}
+.details{overflow-wrap:anywhere}
+.dataset{gap:10px;margin-bottom:12px;color:var(--muted);font-size:.9rem}
+dl{margin:22px 0;gap:14px}
+dt{font-size:.86rem;color:var(--muted);margin-bottom:2px}
+dd{font-weight:530}
+.counts,.printStats{display:grid;grid-template-columns:repeat(3,1fr);padding:17px 0;border-radius:10px;background:#f2f6f4;margin:18px 0}
+.counts .stat,.printStats .stat{padding-inline:14px}
+.counts .stat+.stat,.printStats .stat+.stat{border-color:var(--line)}
+.counts .stat>div,.printStats .stat>div{color:var(--muted);font-size:.9rem}
+.counts strong,.printStats strong{font-size:1.45rem}
+#error:not(:empty){background:#fff0ef;color:#973938;padding:12px 14px;border-radius:8px;margin-top:12px;scroll-margin:110px}
+#toast:not(:empty){background:#133d36;color:white;padding:14px 18px;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:10px;width:max-content;max-width:94%;z-index:2}
+@media(max-width:1000px){
+ .wrap{width:94%}.nav{gap:34px}
+ .columns,.report{padding-inline:16px;gap:12px;grid-template-columns:minmax(190px,2.4fr) 1fr .85fr 1fr 1fr}
+ .num{padding-right:6%}
+ .filters{gap:8px}
+ select{max-width:170px}
+ #stats{grid-template-columns:1fr 1fr 1fr}
+ .bars{display:none}
+ #stats .stat{padding-inline:22px}
+}
+@media(max-width:840px){
+ .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .search{grid-row:1;grid-column:1/3;max-width:none;margin:0}
+ #export{grid-row:1;grid-column:3}
+ select{max-width:100%}
+ .columns{display:none}
+ .report{grid-template-columns:1fr 1fr max-content;gap:7px 8px;padding:17px}
+ .report:first-child{border:0}
+ .subject{grid-column:1/3;grid-row:1;gap:10px}
+ .pill{grid-column:3;grid-row:1;justify-self:end}
+ .date,.region{font-size:.875rem;grid-row:2;text-align:left}
+ .date{padding-left:50px}
+ .num{padding:0;grid-column:3;grid-row:2;font-size:.875rem}
+ .num:before{content:'Attendance ';font-size:.8rem;font-weight:400;color:var(--muted)}
+ .num small{display:inline;font-size:0}
+ .num small:after{content:' est.';font-size:.8rem}
+ .fine{flex-wrap:wrap}
+ .pair{grid-template-columns:100%;gap:13px}
+ .nav{gap:24px}nav{gap:8px}
+}
+@media(max-width:670px){
+ .wrap{width:calc(100% - 32px)}
+ .nav{display:grid;grid-template-columns:1fr max-content;gap:0;padding-top:10px}
+ .tools{grid-column:2;grid-row:1;gap:0}
+ .tools button{padding:8px}.tools .round{width:36px}
+ .brand{font-size:1.13rem;gap:8px}.brand svg{width:31px;height:31px}
+ nav{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;margin-top:4px}
+ nav button{min-height:48px}
+ .titlebar{position:relative;display:block;margin:24px 0 16px}
+ .titlebar h1{font-size:1.45rem;letter-spacing:-.04em;line-height:42px}
+ .titlebar .primary{position:absolute;right:0;top:0;gap:4px;font-size:.89rem;padding-inline:11px;min-height:42px}
+ #mode{margin-top:8px;gap:8px}
+ #mode .link{padding-block:6px}
+ #stats{border-radius:12px;margin-bottom:18px;padding:18px 0;align-items:stretch}
+ #stats .stat{padding:0 12px;display:flex;flex-direction:column;gap:4px}
+ #stats .stat>div{font-size:.87rem;line-height:1.22;min-height:2.44em}
+ #stats .stat strong{font-size:1.58rem;margin:1px 0}
+ #stats .stat small{font-size:.775rem;line-height:1.3}
+ .filters{margin-bottom:13px}
+ .filters select{font-size:.86rem;padding-left:9px;padding-right:24px;background-position:right 6px center}
+ .search{padding-inline:10px}
+ .report{padding:15px 12px;gap:9px 4px;grid-template-columns:auto 1fr auto}
+ .pill{padding:4px 8px;font-size:.81rem;gap:4px}
+ .subject{padding-right:4px}
+ .subject small{font-size:.83rem}
+ .date{padding-left:0}.region{padding-left:4px}
+ .region:before{content:'·';margin-right:6px}
+ .date,.region,.num{font-size:.82rem}
+ .art{width:36px;height:36px}
+ .fine{gap:8px}.fine span:first-child{display:none}
+ footer{margin-top:22px;gap:8px}
+ .inside{padding:16px}
+ .modalTop,.modalFoot{padding:11px 15px}
+ .formGrid{gap:16px 12px}.formGrid>label:nth-child(-n+7),.formGrid>div:nth-child(3){grid-column:1/-1}
+ .checkRow,.notice{padding:12px}
+ .counts .stat{padding-inline:8px}
+ .counts .stat>div{font-size:.8rem;min-height:2.6em}
+ .counts small{font-size:.77rem}
+ .modalFoot{gap:7px}.modalFoot button{padding-inline:11px;font-size:.89rem}
+ .group{padding:16px}td,th{font-size:.865rem}
+ td:first-child{width:43%}
+}
+@media(max-width:375px){
+ .titlebar h1{font-size:1.27rem}.titlebar .primary{font-size:.84rem;padding-inline:8px}
+ .wrap{width:calc(100% - 22px)}
+ .tools button{padding-inline:4px}
+ .filters{gap:6px}
+ #stats .stat{padding-inline:8px}
+ .report{padding:14px 9px}
+ .report .art{display:none}
+ .date,.region,.num,.num:before{font-size:.78rem}
+ .pill svg{display:none}
+ .date,.region{max-width:100px}
+ .filters select{font-size:.81rem;padding-left:6px;background-position:right 4px center;padding-right:21px}
+ #export{padding-inline:6px;gap:5px}
+ .group{padding:12px}
+}
+@media print{
+ @page{margin:18mm}
+ :root{background:white;color:#052e27;font-size:11pt}
+ body>*{display:none!important}
+ #printArea{display:block!important}
+ .printBrand{font-size:15pt;font-weight:bold;color:var(--main);margin-bottom:18pt}
+ #printArea h1{font-size:22pt}
+ .details h3{font-size:22pt}
+ .counts,.printStats{border:1px solid var(--line)}
+ .pair{display:grid;grid-template-columns:1fr 1fr}
+ .group{padding:12px;overflow:visible}
+ table{font-size:10pt}
+ td,th{padding:7px 2px}
+ tr,.group.notes,.details dl,.counts{break-inside:avoid}
+ .scope{font-size:12pt}
+ .details p{margin-top:8pt;white-space:pre-line}
+}
+
+@media(max-width:840px){
+ .filters:has(#status[hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .filters:has(#status[hidden]) .search{grid-column:1/5}
+ .filters:has(#status[hidden]) #export{grid-column:5/7}
+ .filters:has(#status[hidden]) select{grid-column:span 3}
+}
+@media(max-width:375px){
+ .titlebar h1{font-size:1.17rem}
+ .titlebar .primary{padding-inline:7px}
+ .titlebar .primary svg{width:15px}
+ .modalFoot:has(.danger){padding-inline:9px;gap:4px}
+ .modalFoot:has(.danger) button{padding-inline:7px;font-size:.84rem}
+ .filters select{padding-right:19px}
+ .filters select#status{font-size:.8rem}
+}
+@media(max-width:340px){
+ .titlebar h1{font-size:1.11rem}
+}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap nav">
+  <div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#075749"/><circle cx="20" cy="12" r="5" fill="#ffcc73"/><path d="M6 16q12 0 13 15Q7 30 6 16" fill="#94e5b2"/><path d="M34 16Q22 16 21 31Q33 30 34 16" fill="#fff"/></svg>Outreach Desk</div>
+  <nav aria-label="Sections"><button data-do="register" aria-current="page"><i data-icon="list"></i>Register</button><button data-do="summary"><i data-icon="chart"></i>Summary</button></nav>
+  <div class="tools"><button class="subtle" data-do="files"><i data-icon="folder"></i>Files</button>
+  <button class="round" aria-label="Help" title="Help" data-do="help"><i data-icon="help"></i></button></div>
+</div></header>
+<main class="wrap">
+  <div class="titlebar"><div><h1 id="heading">Outreach register</h1><div id="mode"></div></div>
+  <button class="primary" data-do="new"><i data-icon="plus"></i>New report</button></div>
+  <section id="stats" aria-label="Report totals"></section>
+  <div class="filters" role="search">
+    <label class="search"><i data-icon="search"></i><input id="q" type="search" aria-label="Search reports" placeholder="Search reports" autocomplete="off"></label>
+    <select id="year" aria-label="Year"></select>
+    <select id="region" aria-label="State or region"></select>
+    <select id="status" aria-label="Review status"><option value="">All statuses</option><option value="draft">Draft</option><option value="reviewed">Reviewed</option></select>
+    <button id="export" data-do="export"><i data-icon="download"></i>Export</button>
+  </div>
+  <div id="filterMessage" hidden></div>
+  <section id="content" aria-label="Reports"></section>
+  <footer><span><i data-icon="shield"></i>Offline in this tab</span><span id="saveStatus"></span></footer>
+</main>
+<noscript>Open this file in a browser with JavaScript enabled to use Outreach Desk.</noscript>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<input id="upload" type="file" accept="application/json,.json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="printArea" aria-label="Print preview"></section>
+<script>
+'use strict';
+(()=>{
+// Portable data functions. No DOM, library, storage or network access.
+const programmes = ['Health', 'Education', 'Water & hygiene', 'Welfare', 'Environment', 'Other'];
+const fields = ['id','title','programme','team','partner','venue','region','date','attendance','basis','services','volunteers','summary','status'];
+const sizes = {title:110,team:100,partner:100,venue:120,region:75,summary:1300};
+const names = {title:'Report title',team:'Team',partner:'Partner',venue:'Venue',region:'State or region',summary:'Summary',attendance:'Attendance',services:'Service contacts',volunteers:'Volunteers'};
+
+function localDay(now=new Date()){
+  const pad = n => String(n).padStart(2,'0');
+  return [now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-');
+}
+function isPastOrToday(s,today=localDay()){
+  if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<'0001-01-01'||s>today) return false;
+  const dt=new Date(s+'T00:00:00Z');
+  return !isNaN(dt.valueOf()) && dt.toISOString().slice(0,10)===s;
+}
+function parseCount(value,field){
+  if(value===null || value===undefined || value==='') return null;
+  if(typeof value==='string' && /^[0-9]{1,9}$/.test(value)) value=Number(value);
+  if(!Number.isSafeInteger(value)||value<0||value>999999999)
+    throw new Error(names[field]+' must be a whole number from 0 to 999,999,999 or left blank.');
+  return value;
+}
+function shortText(s,key){
+  if(s===undefined && key==='partner') return '';
+  if(typeof s!=='string') throw new Error(names[key]+' needs text.');
+  s=s.trim().replace(/\s+/gu,' ');
+  if(!s && key!=='partner') throw new Error('Enter the '+names[key].toLowerCase()+'.');
+  if(s.length>sizes[key]) throw new Error(names[key]+' is too long. Limit it to '+sizes[key]+' characters.');
+  if(/[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/u.test(s)) throw new Error('Remove control characters from '+names[key].toLowerCase()+'.');
+  if(/\S+@\S+|https?:\/\/|www\.|(?:\d[ ()+.-]*){10,}/iu.test(s))
+    throw new Error('Remove the possible contact detail or link from '+names[key].toLowerCase()+'. Use aggregate information only.');
+  return s;
+}
+// Rebuild each report from the permitted fields so extra keys never reach an export.
+function validate(row,today=localDay()){
+  if(!row || typeof row!=='object' || Array.isArray(row)) throw new Error('Each report must be an object.');
+  if(typeof row.id!=='string'||! /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$/.test(row.id)) throw new Error('Invalid report ID.');
+  if(!programmes.includes(row.programme)) throw new Error('Choose a programme.');
+  if(!['draft','reviewed'].includes(row.status)) throw new Error('Choose draft or reviewed.');
+  const r={id:row.id,programme:row.programme,status:row.status};
+  for(const key of Object.keys(sizes)) r[key]=shortText(row[key],key);
+  if(row.date!==null && !isPastOrToday(row.date,today)) throw new Error('Enter a valid date up to today or select Date unconfirmed.');
+  r.date=row.date;
+  for(const k of ['attendance','services','volunteers']) r[k]=parseCount(row[k],k);
+  if(r.attendance===null) r.basis='unknown';
+  else if(['counted','estimated'].includes(row.basis)) r.basis=row.basis;
+  else throw new Error('Choose counted or estimated for attendance.');
+  return r;
+}
+function eventKey(r){
+  return JSON.stringify([r.title,r.venue,r.region,r.date].map(v=>String(v).normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ')));
+}
+function validateAll(rows,today=localDay()){
+  if(!Array.isArray(rows)||rows.length>1000) throw new Error('Use a list of up to 1,000 reports.');
+  const ids=new Set(),events=new Set();
+  return rows.map((row,i)=>{
+    try {
+      const r=validate(row,today), k=eventKey(r);
+      if(ids.has(r.id)) throw new Error('Repeated report ID.');
+      if(events.has(k)) throw new Error('That title, venue, region and date already exist. Check the original report or distinguish the events.');
+      ids.add(r.id); events.add(k);
+      return r;
+    }catch(err){throw new Error('Report '+(i+1)+'. '+err.message);}
+  });
+}
+function matching(rows,{q='',region='',year='',status=''}={}){
+  const words=q.toLowerCase().trim().split(/\s+/u);
+  return rows.filter(r=>(!region||r.region.toLowerCase()===region.toLowerCase())
+    &&(!year||(r.date?.slice(0,4)||'unknown')===year)
+    &&(!status||r.status===status)
+    && words.every(w=>[r.title,r.venue,r.programme,r.region,r.team,r.partner,r.summary].join(' ').toLowerCase().includes(w)));
+}
+function totals(rows){
+  const ok=rows.filter(r=>r.status==='reviewed');
+  const sum=(list,k)=>list.reduce((n,r)=>n+(r[k]??0),0);
+  const known=(list,k)=>list.filter(r=>r[k]!==null).length;
+  const s={all:rows.length,reviewed:ok.length,drafts:rows.length-ok.length,
+    regions:new Set(ok.map(r=>r.region.toLowerCase())).size,undated:ok.filter(r=>!r.date).length};
+  for(const k of ['attendance','services','volunteers']){
+    s[k+'Known']=known(ok,k);
+    s[k]=s[k+'Known']?sum(ok,k):null;
+  }
+  const estimated=ok.filter(r=>r.basis==='estimated');
+  s.estimates=estimated.length;
+  s.estimatedTotal=sum(estimated,'attendance');
+  s.countedTotal=sum(ok.filter(r=>r.basis==='counted'),'attendance');
+  return s;
+}
+function breakdown(rows,field='programme'){
+  if(!['programme','region'].includes(field)) throw new Error('Invalid grouping.');
+  const groups=new Map();
+  for(const r of rows.filter(r=>r.status==='reviewed')){
+    const key=r[field].toLowerCase();
+    if(!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(r);
+  }
+  return [...groups.values()].map(list=>({label:list[0][field],...totals(list)}))
+    .sort((a,b)=>(b.attendance??-1)-(a.attendance??-1)||a.label.localeCompare(b.label));
+}
+function selected(rows){
+  const ok=validateAll(rows).filter(r=>r.status==='reviewed');
+  if(!ok.length) throw new Error('Review at least one report before exporting.');
+  return ok;
+}
+function csvCell(value){
+  if(value===null) return '""';
+  let cell=String(value);
+  // Guard common formula prefixes when a CSV is opened as a spreadsheet.
+  if(/^[\s\u0000-\u001F\u200B-\u200F\uFEFF]*[=+@\-＝＋＠－]/u.test(cell)) cell="'"+cell;
+  return '"'+cell.replaceAll('"','""')+'"';
+}
+function publicCSV(rows,sample=false){
+  const head=['dataset',...fields];
+  const body=selected(rows).map(r=>[sample?'FICTIONAL EXAMPLE':'reports',...fields.map(k=>r[k])]);
+  return [head,...body].map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n';
+}
+function publicJSON(rows,sample=false){
+  return JSON.stringify({format:'outreach-desk/public/v1',sample:!!sample,reports:selected(rows)},null,2);
+}
+function workingFile(rows){
+  return JSON.stringify({format:'outreach-desk/working/v1',sample:false,reports:validateAll(rows)},null,2);
+}
+function readWorkingFile(str,keepReviewed=false){
+  if(typeof str!=='string'||str.length>12000000) throw new Error('Choose a working file below 12 MB.');
+  let parsed;
+  try{parsed=JSON.parse(str.replace(/^\uFEFF/u,''));}catch{throw new Error('Unreadable JSON. Choose a working file saved from Outreach Desk.');}
+  if(parsed?.format!=='outreach-desk/working/v1'||parsed.sample!==false)
+    throw new Error('Choose your saved working file. Public exports and sample files are separate.');
+  return validateAll(parsed.reports).map(r=>keepReviewed?r:{...r,status:'draft'});
+}
+
+const examples=[{"id":"sample-06","programme":"Health","status":"reviewed","title":"Market health checks","team":"Bridge Volunteer Group","partner":"Market Association","venue":"Palm Court Market","region":"Rivers","summary":"Volunteers welcomed 128 visitors for blood pressure checks and health education. Some visitors used both services. The team counted each visitor once at registration.","date":"2026-12-12","attendance":128,"services":206,"volunteers":14,"basis":"counted"},{"id":"sample-05","programme":"Education","status":"draft","title":"Reading club launch","team":"Open Book Team","partner":"","venue":"Orchard Community School","region":"Enugu","summary":"The team opened a weekly reading club and distributed a set of graded readers to the school library. Teachers will run the next two sessions.","date":"2026-11-24","attendance":76,"services":76,"volunteers":8,"basis":"counted"},{"id":"sample-04","programme":"Water & hygiene","status":"reviewed","title":"Clean water workshop","team":"Clear Springs Volunteers","partner":"","venue":"Hillview Youth Centre","region":"Ebonyi","summary":"Volunteers demonstrated safe water storage and handwashing. The organisers estimated attendance from occupied seats because the register was incomplete.","date":"2026-10-16","attendance":96,"services":null,"volunteers":9,"basis":"estimated"},{"id":"sample-03","programme":"Education","status":"reviewed","title":"School supplies day","team":"Open Book Team","partner":"Community Readers","venue":"Harbour View Primary School","region":"Rivers","summary":"The team handed out exercise books and pencils to 84 pupils. Teachers confirmed the total against the class registers.","date":"2026-09-07","attendance":84,"services":84,"volunteers":7,"basis":"counted"},{"id":"sample-02","programme":"Health","status":"reviewed","title":"Community eye screening","team":"Bridge Volunteer Group","partner":"","venue":"Garden Hall","region":"Enugu","summary":"The eye care team screened 61 visitors and offered follow-up information to 17. Return visits will be recorded in a separate report.","date":"2026-07-18","attendance":61,"services":78,"volunteers":11,"basis":"counted"},{"id":"sample-01","programme":"Welfare","status":"draft","title":"Family support drive","team":"Neighbourhood Volunteers","partner":"","venue":"Meadow Community Hall","region":"Ebonyi","summary":"Volunteers distributed 48 food parcels. The team has not confirmed the date or the number of people who attended.","date":null,"attendance":null,"services":48,"volunteers":6,"basis":"unknown"}];
+// Browser controller. Both workspaces are in memory until the tab is closed.
+const icons={
+ list:'M8 5h13M8 12h13M8 19h13M3 5h.6M3 12h.6M3 19h.6',
+ chart:'M4 20h16M6 16v-4M12 16V4M18 16V8',
+ folder:'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8c-.8.3-1 1-1 2M12 17h.01',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3',
+ plus:'M12 5v14M5 12h14', close:'M6 6l12 12M6 18 18 6', search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
+ shield:'M12 3 4 6v5q0 7 8 10 8-3 8-10V6zM8.5 11.5l2.5 2.5 4-4.3',
+ check:'M5 12l4 4L19 6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
+ edit:'M16 4l4 4M4 20l4-1L21 6l-3-3L5 16z',
+ file:'M5 3h9l5 5v13H5zM14 3v5h5M9 12h6M9 16h6',
+ copy:'M9 9h11v12H9zM14 6V3H4v12h2',
+ print:'M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h.2',
+ 0:'M2 12h5l3-8 4 16 3-8h5',
+ 1:'M12 7C9 5 6 5 2 5v14q6-1 10 1 4-2 10-1V5q-6 0-10 2zM12 7v13',
+ 2:'M12 2q7 8 7 12a7 7 0 1 1-14 0q0-4 7-12M9 14q0 3 3 3',
+ 3:'M12 20 4 12C-2 5 8 0 12 7c4-7 14-2 8 5z',
+ 4:'M4 20 16 8M7 17C1 3 18 7 21 3c-1 12-4 18-14 14z',
+ 5:'M3 7h18v13H3zM8 7V4h8v3M3 12h18'
+};
+const $=s=>document.querySelector(s);
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`;
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int=new Intl.NumberFormat('en-GB');
+const nf=n=>n==null?'N/A':int.format(n);
+const dt=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Unconfirmed';
+const regIcon=r=>`<span class="art a${programmes.indexOf(r.programme)}">${icon(programmes.indexOf(r.programme))}</span>`;
+const badge=r=>r.status==='reviewed'?`<span class="pill ok">${icon('check')}Reviewed</span>`:`<span class="pill pending">${icon('clock')}Draft</span>`;
+const btn=(name,label,kind='',sym='')=>`<button type="button" class="${kind}" data-do="${name}">${sym?icon(sym):''}${label}</button>`;
+const regTitle='Outreach register',sumTitle='Outreach summary';
+let mine=[],sample=true,summary=false,dirty=false,selectedId=null,pendingFile=null,changedForm=false,timer;
+const rows=()=>sample?examples:mine;
+const active=()=>rows().find(x=>x.id===selectedId);
+const dialog=$('#dialog');
+const plural=(n,t)=>nf(n)+' '+t+(n===1?'':t==='match'?'es':'s');
+const filters=()=>Object.fromEntries(['q','year','region','status'].map(k=>[k,$('#'+k).value]));
+const shown=()=>matching(rows(),filters()).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+function notify(t){
+ clearTimeout(timer); $('#toast').textContent=t;
+ timer=setTimeout(()=>$('#toast').textContent='',4800);
+}
+function scopeText(){
+ const f=filters();
+ return [f.q.trim()?'“'+f.q.trim()+'”':'',f.year==='unknown'?'Unconfirmed date':f.year,f.region].filter(Boolean).join(' / ')||'All dates and regions';
+}
+function syncSelect(name,choices,label){
+ const el=$('#'+name), before=el.value;
+ el.innerHTML=`<option value="">${label}</option>`+choices.map(x=>`<option value="${esc(x)}">${x==='unknown'&&name==='year'?'Unconfirmed':esc(x)}</option>`).join('');
+ el.value=choices.includes(before)?before:'';
+}
+function syncOptions(){
+ syncSelect('year',[...new Set(rows().filter(x=>x.date).map(x=>x.date.slice(0,4)))].sort().reverse().concat(rows().some(r=>!r.date)?['unknown']:[]),'All years');
+ const areas=new Map(rows().map(r=>[r.region.toLowerCase(),r.region]));
+ syncSelect('region',[...areas.values()].sort(),'All regions');
+}
+function clearFilters(){
+ for(const k of Object.keys(filters())) $('#'+k).value='';
+}
+function render(reset=false){
+ if(reset) clearFilters();
+ syncOptions();
+ $('#heading').textContent=summary?sumTitle:regTitle;
+ $('#mode').innerHTML=sample?`<span class="sample">Fictional examples</span>${btn('switch','Use my reports','link')}`:
+   `<span class="my">My reports</span>${btn('switch','View examples','link')}${dirty?btn('save','Save file','link','download'):''}`;
+ document.querySelectorAll('nav button').forEach(b=>{
+   if((b.dataset.do==='summary')===summary) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+ });
+ $('#status').hidden=summary;
+ $('#status').options[0].textContent=window.matchMedia('(max-width:375px)').matches?'Status':'All statuses';
+ if(summary) $('#status').value='';
+ $('#saveStatus').innerHTML=sample?'Sample reports are separate from your files.':
+   (dirty?`Unsaved changes. ${btn('save','Save working file','link')}`:'Save a working file before closing this tab.');
+ draw();
+}
+function stat(name,value,sub){
+ return `<div class="stat"><div>${name}</div><strong>${value}</strong><small>${sub}</small></div>`;
+}
+function metrics(s){
+ const details=(k,base)=>s.reviewed===0?'No reviewed reports':s[k+'Known']<s.reviewed?
+   (s.reviewed-s[k+'Known'])+' unreported'+(k==='attendance'&&s.estimates?' · includes estimates':''):base;
+ return stat('Reviewed reports',nf(s.reviewed),s.drafts?plural(s.drafts,'draft')+' pending':s.all?'All reports reviewed':'No reports')+
+ stat('Attendance',nf(s.attendance),details('attendance',s.estimates?'Includes '+plural(s.estimates,'estimate'):'Counted per event'))+
+ stat('Volunteer shifts',nf(s.volunteers),details('volunteers','Across '+plural(s.regions,'region')));
+}
+function chart(list){
+ const groups=breakdown(list).filter(g=>g.attendance!==null), gs=groups.slice(0,3);
+ return `<div class="bars"><div>${gs.length?(groups.length>3?'Top 3 programmes by attendance':'Attendance by programme'):'Review queue'}</div>${gs.length?
+ gs.map(g=>`<div class="bar"><span>${esc(g.label)}</span><span class="track"><span style="width:${100*g.attendance/(gs[0].attendance||1)}%"></span></span><b>${nf(g.attendance)}</b></div>`).join(''):
+ '<small>Reviewed attendance will appear here once you record a headcount.</small>'}</div>`;
+}
+function draw(){
+ const list=shown(),s=totals(list),filtered=Object.values(filters()).some(Boolean);
+ $('#stats').innerHTML=metrics(s)+chart(list);
+ $('#export').disabled=!s.reviewed;
+ $('#export').title=s.reviewed?'Export reviewed reports':'Review a report first';
+ $('#filterMessage').hidden=!filtered;
+ $('#filterMessage').innerHTML=plural(list.length,'match')+' from '+plural(rows().length,'report')+btn('clear','Clear filters','link');
+ const empty=`<div class="empty">${icon(filtered?'search':'file')}<h2>${filtered?'No matching reports':'Start your register'}</h2>
+ <p>${filtered?'Try a shorter search or clear the filters.':'Add an outreach or open a working file from your device.'}</p>
+ ${filtered?btn('clear','Clear filters'):btn('files','Open a file','','folder')}</div>`;
+ $('#content').innerHTML=!list.length?empty:summary?summaryHTML(list):register(list);
+}
+function register(list){
+ return `<div class="sheet">
+ <div class="columns" aria-hidden="true"><span>Outreach</span><span>Date</span><span>Region</span><span class="num">Attendance</span><span>Review status</span></div>
+ ${list.map(r=>`<button class="report" data-id="${esc(r.id)}">
+ <span class="subject">${regIcon(r)}<span><strong>${esc(r.title)}</strong><small>${esc(r.venue)}</small></span></span>
+ <span class="date">${dt(r.date)}</span><span class="region">${esc(r.region)}</span>
+ <span class="num">${nf(r.attendance)}${r.basis==='estimated'?'<small>Estimated</small>':''}</span>
+ ${badge(r)}</button>`).join('')}</div>
+ <div class="fine"><span>${plural(list.length,'report')}</span><span>Only reviewed reports contribute to attendance and volunteer totals.</span></div>`;
+}
+function summaryHTML(list){
+ const s=totals(list);
+ if(!s.reviewed) return `<div class="empty"><h2>No reviewed reports</h2><p>Open a draft in the register and check its details before including it in a summary.</p>${btn('register','View register')}</div>`;
+ const table=field=>`<section class="group"><h2>${field==='programme'?'By programme':'By region'}</h2>
+ <table><thead><tr><th scope="col">${field==='programme'?'Programme':'Region'}</th><th scope="col">Reports</th><th scope="col">Attendance</th></tr></thead>
+ <tbody>${breakdown(list,field).map(g=>`<tr><td>${esc(g.label)}</td><td>${g.reviewed}</td><td>${nf(g.attendance)}${g.estimates?'*':''}${g.attendance!==null&&g.attendanceKnown!==g.reviewed?' †':''}</td></tr>`).join('')}</tbody></table></section>`;
+ return `<div class="summary">
+ <div class="scope">${sample?'Fictional examples':'My reports'} / ${esc(scopeText())}</div>
+ <div class="pair">${table('programme')}${table('region')}</div>
+ <section class="group notes"><h2>How to read these totals</h2>
+ <p>${s.reviewed} reviewed. Drafts excluded · ${s.drafts}. Unconfirmed dates among reviewed reports · ${s.undated}.</p>
+ <p>Counted attendance · ${s.attendanceKnown>s.estimates?nf(s.countedTotal):'N/A'}. Estimated attendance · ${s.estimates?nf(s.estimatedTotal):'N/A'}. Missing headcounts · ${s.reviewed-s.attendanceKnown}. A person may attend more than one event.</p>
+ <p>Service contacts · ${nf(s.services)} across ${plural(s.servicesKnown,'report')}. A person can receive several services at one event. Volunteer shifts · ${nf(s.volunteers)} across ${plural(s.volunteersKnown,'report')}.</p>
+ <small>* Includes estimates. &nbsp; † Some headcounts are missing. &nbsp; N/A means no value was reported.</small></section></div>`;
+}
+function modal(title,body,foot='',type=''){
+ changedForm=false;
+ dialog.className=type;
+ dialog.innerHTML=`<div class="modalTop"><h2 id="dialogTitle" tabindex="-1">${esc(title)}</h2>${btn('close','<span class="sr">Close</span>','round','close')}</div>
+ <div class="inside">${body}<div id="error" role="alert"></div></div>${foot?'<div class="modalFoot">'+foot+'</div>':''}`;
+ if(!dialog.open) dialog.showModal();
+ $('#dialogTitle').focus();dialog.scrollTop=0;
+}
+function closeModal(){
+ if(changedForm&&!window.confirm('Discard changes to this form?')) return;
+ changedForm=false;dialog.close();pendingFile=null;
+}
+function detailContent(r){
+ const pairs=[['Date',dt(r.date)],['Programme',r.programme],['Venue',r.venue],['State or region',r.region],['Team',r.team],['Partner',r.partner||'None listed']];
+ return `<div class="details"><div class="dataset">${sample?'Fictional example':'My reports'} ${badge(r)}</div>
+ <h3>${esc(r.title)}</h3>
+ <dl>${pairs.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+ <div class="counts">${stat('Attendance',nf(r.attendance),r.basis==='estimated'?'Estimated':r.basis==='counted'?'Counted':'Unreported')}${stat('Service contacts',nf(r.services),'Individual services')}${stat('Volunteers',nf(r.volunteers),'At this event')}</div>
+ <h4>What happened</h4><p>${esc(r.summary)}</p></div>`;
+}
+function showReport(){
+ const r=active(); if(!r)return;
+ const ok=r.status==='reviewed';
+ const review=`<label class="checkRow"><input type="checkbox" id="checked">I checked the figures and permissions. The text is suitable for sharing and contains no identifying details.</label>`;
+ modal('Report details',detailContent(r)+(ok?'<p class="hint">Editing a report returns it to draft for a new review.</p>':review),
+ btn('edit','Edit','','edit')+(ok?btn('reopen','Return to draft','subtle')+btn('copy','Copy text','','copy')+btn('print-one','Print','primary','print'):
+ btn('review','Mark reviewed','primary','check')),'large');
+}
+function setStatus(status){
+ const r=active();
+ if(status==='reviewed'&&!$('#checked')?.checked) throw new Error('Please confirm the review before continuing.');
+ r.status=status;
+ if(!sample)dirty=true;
+ $('#status').value='';render();showReport();
+}
+function editReport(r=null){
+ const v=r||{},attrs=(k)=>`id="f-${k}" name="${k}"`;
+ const field=(k,label,size,placeholder='',opt=false)=>`<label>${label}${opt?' <small>(optional)</small>':''}<input type="text" ${attrs(k)} maxlength="${size}" placeholder="${esc(placeholder)}" value="${esc(v[k])}" ${opt?'':'required'}></label>`;
+ const count=(k,label)=>`<label>${label}<input type="text" ${attrs(k)} inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="Unknown" value="${esc(v[k])}"></label>`;
+ const form=`<form id="form" autocomplete="off">
+ <p class="notice">${!r&&sample?'This report will go into My reports. ':sample?'You are editing a fictional example. ':''}Use group totals only. Leave out names of individuals, personal contact details and medical records.</p>
+ <div class="formGrid">
+ <div class="wide">${field('title','Report title',110,'e.g. Community reading day')}</div>
+ <label>Programme<select name="programme">${programmes.map(p=>`<option ${p===v.programme?'selected':''}>${esc(p)}</option>`).join('')}</select></label>
+ <div><label>Event date<input type="date" ${attrs('date')} required max="${localDay()}" value="${esc(v.date)}"></label>
+ <label class="tick"><input type="checkbox" id="unknown" ${v.date===null?'checked':''}>Date unconfirmed</label></div>
+ ${field('venue','Venue or community',120)}${field('region','State or region',75)}
+ ${field('team','Organising team or axis',100)}${field('partner','Partner organisation',100,'',true)}
+ <div class="wide"><h4>Event totals</h4><p class="hint">Count a person once per event, even if they used several services. Leave unknown figures blank. Zero means none.</p></div>
+ ${count('attendance','Attendance')}<label>Attendance source<select name="basis" id="f-basis"><option value="counted">Counted</option><option value="estimated" ${v.basis==='estimated'?'selected':''}>Estimated</option></select></label>
+ ${count('services','Service contacts')}${count('volunteers','Volunteers')}
+ <label class="wide">What happened<textarea name="summary" required maxlength="1300" rows="4" placeholder="Describe the work and any follow-up.">${esc(v.summary)}</textarea></label>
+ </div></form>`;
+ modal(r?'Edit report':'New report',form,(r?btn('remove','Delete','danger'):'')+btn('close','Cancel')+'<button class="primary" form="form" type="submit">Save draft</button>','large');
+ const update=()=>{
+  $('#f-date').disabled=$('#unknown').checked;
+  $('#f-basis').disabled=!$('#f-attendance').value;
+ };
+ update();$('#form').addEventListener('input',()=>{changedForm=true;update();});
+ $('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  try{
+   const data=Object.fromEntries(new FormData(e.target));
+   data.date=$('#unknown').checked?null:data.date; data.status='draft';
+   data.id=r?r.id:'evt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+   const list=r?rows():mine;
+   const clean=validateAll(r?list.map(a=>a.id===r.id?data:a):[data,...list]);
+   if(!r) sample=false;
+   list.splice(0,list.length,...clean);
+   if(!sample)dirty=true;
+   selectedId=data.id; changedForm=false; summary=false;
+   render(true);showReport();
+  }catch(ex){showError(ex.message);}
+ });
+}
+function showError(msg){
+ const el=$('#error');
+ if(dialog.open&&el){el.textContent=msg; el.scrollIntoView({block:'nearest'});}
+ else notify(msg);
+}
+function download(name,str,mime='application/json'){
+ const u=URL.createObjectURL(new Blob([str],{type:mime+';charset=utf-8'}));
+ const a=document.createElement('a');a.href=u;a.download=name;(dialog.open?dialog:document.body).append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),30000);
+}
+function openFiles(){
+ modal('Working files',`<p>You have ${plural(mine.length,'report')} in My reports. Your entries live in this tab until you close or reload it. Save a file first to keep your work.</p>
+ <div class="actions">${btn('save','Save working file','primary','download')}${btn('choose','Open working file','','folder')}</div>
+ <p class="hint">The working file includes drafts and reviewed reports from My reports. It is an unencrypted JSON file. Keep it private. Fictional examples stay separate.</p>
+ <h4>Work without downloads</h4><div class="actions">${btn('show-working','Copy working data') }${btn('paste-working','Paste working data')}</div>
+ <h4>Sharing a report</h4><p>Use Export in the register for reviewed reports only. Check the downloaded file before sharing.</p>`);
+ dialog.querySelectorAll('[data-do="save"],[data-do="show-working"]').forEach(b=>b.disabled=!mine.length);
+}
+async function loadFile(f){
+ if(!f)return;
+ try{
+  if(f.size>12000000) throw new Error('Choose a working file below 12 MB.');
+  const raw=await f.text();
+  if(dialog.open) stageFile(raw,f.name);
+ }catch(e){showError(e.message);}
+}
+function stageFile(raw,name){
+  try{
+  const list=readWorkingFile(raw,true);
+  if(!list.length) throw new Error('There are no reports in this working file.');
+  if(!dialog.open)return;
+  pendingFile=raw;
+  modal('Open working file',`<p>Open ${plural(list.length,'report')} from <strong>${esc(name)}</strong>?</p>
+   ${mine.length?`<p class="notice">This replaces the ${plural(mine.length,'report')} currently in My reports. Save your current file first if you need to keep it.</p>`:''}
+   <label class="checkRow"><input type="checkbox" id="trust">I trust this file and want to keep its previous review decisions.</label>
+   <p class="hint">Otherwise all loaded reports will return to draft.</p>`,
+   btn('files','Cancel')+btn('open',mine.length?'Replace reports':'Open reports','primary'));
+ }catch(e){showError(e.message);}
+}
+function dataText(title,text,back){
+ modal(title,'<p class="hint">Select all the text and copy it into a file on this device. Working copies include drafts. Keep them private.</p><textarea rows="12" id="dataText" aria-label="Data to copy" readonly></textarea>',btn(back,'Back')+btn('select-text','Select all','primary'));
+ $('#dataText').value=text;
+ $('#dataText').select();
+}
+function exportDialog(){
+ const s=totals(shown());
+ modal('Export reviewed reports',`<div class="scope">${sample?'Fictional examples':'My reports'} / ${esc(scopeText())}</div>
+ <p>${plural(s.reviewed,'reviewed report')} selected. Drafts are excluded. Check all text for identifying details before sharing.</p>
+ <div class="exports">${btn('csv','Spreadsheet (CSV)','','download')}${btn('json','Public data (JSON)','','download')}${btn('print','Print summary or save as PDF','','print')}</div>
+ <p class="hint">For an editable copy with drafts, use Files and save a working file.</p>
+ <div class="actions">${btn('show-csv','Copy CSV','subtle','copy')}${btn('show-json','Copy JSON','subtle','copy')}</div>`);
+}
+function printArea(html){
+ const out=$('#printArea');out.innerHTML='<div class="printBrand">Outreach Desk</div>'+html;
+ dialog.close();window.print();
+}
+function copyReport(){
+ const r=active();if(r?.status!=='reviewed')return;
+ const t=[sample?'FICTIONAL EXAMPLE':'OUTREACH REPORT',r.title,dt(r.date)+' / '+r.venue+', '+r.region,
+ r.programme+' / '+r.team,r.partner?'Partner organisation · '+r.partner:'','',
+ 'Attendance · '+nf(r.attendance)+' ('+r.basis+')','Service contacts · '+nf(r.services),
+ 'Volunteers · '+nf(r.volunteers),'',r.summary].join('\n');
+ modal('Copy report',`<textarea id="textCopy" rows="13" aria-label="Report text" readonly>${esc(t)}</textarea><p class="hint" id="copyHint">Select and copy the text above if clipboard access is unavailable.</p>`,btn('back','Back to report'));
+ $('#textCopy').select();
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>{
+   if($('#copyHint'))$('#copyHint').textContent='Copied to the clipboard on this device.';
+ }).catch(()=>{});
+}
+function help(){
+ modal('How to use Outreach Desk',`<h4>Try the sample workspace</h4>
+ <p>Open Reading club launch, check the fictional details and mark it reviewed. Check the change in Summary. Reloading resets the examples.</p>
+ <h4>Record your own outreach</h4><p>New reports go to My reports. Save each as a draft, then check the text, numbers and permissions. Only reviewed reports appear in public exports. Editing makes a report a draft again.</p>
+ <h4>Keep a local copy</h4><p>Use Files to save a working file before closing the tab. Open this file next time. There is no account, cloud storage or automatic backup.</p>
+ <h4>Protect participants</h4><p>Keep names of individuals, phone numbers, photos and patient information out of the register. Review is a manual check. Anyone with the working file can change it.</p>
+ <h4>Interpret totals</h4><p>Attendance adds event headcounts, including estimates. It cannot count unique people across events. Each volunteer is counted once per event. Service contacts count separate services.</p>`,btn('close','Got it','primary'));
+}
+function action(key){
+ switch(key){
+  case 'register': case 'summary': summary=key==='summary';render();break;
+  case 'clear':render(true);break;
+  case 'switch':sample=!sample;render(true);break;
+  case 'help':help();break;
+  case 'files':openFiles();break;
+  case 'save':
+   if(!mine.length)return;
+   download('outreach-working-'+localDay()+'.json',workingFile(mine));
+   dirty=false;closeModal();render();notify('Download requested. Check your saved file before closing.');break;
+  case 'show-working':if(mine.length)dataText('Copy working data',workingFile(mine),'files');break;
+  case 'select-text':$('#dataText').select();break;
+  case 'paste-working':
+   modal('Paste working data','<p class="hint">Paste the complete JSON from Copy working data. This accepts working files only.</p><textarea id="pasteData" rows="12" maxlength="12000000" aria-label="Working data" spellcheck="false"></textarea>',btn('files','Cancel')+btn('read-pasted','Check data','primary'));break;
+  case 'read-pasted':stageFile($('#pasteData').value,'your pasted data');break;
+  case 'show-csv':dataText('Copy reviewed CSV',publicCSV(shown(),sample),'export');break;
+  case 'show-json':dataText('Copy reviewed JSON',publicJSON(shown(),sample),'export');break;
+  case 'choose':$('#upload').value='';$('#upload').click();break;
+  case 'open':
+   if(!pendingFile)return;
+   mine=readWorkingFile(pendingFile,$('#trust').checked);dirty=!$('#trust').checked;
+   closeModal();sample=false;summary=false;render(true);notify('Working file opened.');break;
+  case 'export':exportDialog();break;
+  case 'csv': case 'json': {
+   const isCSV=key==='csv', data=shown();
+   download((sample?'fictional-':'')+'reviewed-'+localDay()+'.'+key,
+    isCSV?'\uFEFF'+publicCSV(data,sample):publicJSON(data,sample),isCSV?'text/csv':'application/json');
+   closeModal();notify('Download requested for reviewed reports only.');break;
+  }
+  case 'new':selectedId=null;editReport();break;
+  case 'edit':editReport(active());break;
+  case 'review':setStatus('reviewed');break;
+  case 'reopen':setStatus('draft');break;
+  case 'back':showReport();break;
+  case 'copy':copyReport();break;
+  case 'remove':{
+   if(!active()||!window.confirm('Delete this report from the current workspace? This cannot be undone here.'))return;
+   rows().splice(rows().indexOf(active()),1);changedForm=false;dirty=sample?dirty:!!mine.length;
+   closeModal();render(true);notify('Report removed from this tab.');break;
+  }
+  case 'print': {
+   const l=shown(), s=totals(l);
+   if(s.reviewed) printArea(`<h1>Outreach summary</h1><div class="printStats">${metrics(s)}</div>`+summaryHTML(l));
+   break;
+  }
+  case 'print-one':if(active()?.status==='reviewed') printArea(detailContent(active()));break;
+  case 'close':closeModal();break;
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button'); if(!b||b.disabled)return;
+ try{
+  if(b.dataset.id){selectedId=b.dataset.id;showReport();}
+  else if(b.dataset.do) action(b.dataset.do);
+ }catch(err){showError(err.message);}
+});
+dialog.addEventListener('cancel',e=>{e.preventDefault();closeModal();});
+$('#upload').addEventListener('change',e=>loadFile(e.target.files[0]));
+$('#q').addEventListener('input',draw);
+for(const name of ['#region','#year','#status']) $(name).addEventListener('change',draw);
+window.addEventListener('beforeunload',e=>{
+ if(dirty||changedForm){e.preventDefault();e.returnValue='';}
+});
+window.addEventListener('afterprint',()=>$('#printArea').replaceChildren());
+render();
+
+})();
+</script>
+</body>
+</html>

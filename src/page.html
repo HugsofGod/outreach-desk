@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Outreach Desk | Community reports</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="mast"><div class="wrap nav">
+  <div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#075749"/><circle cx="20" cy="12" r="5" fill="#ffcc73"/><path d="M6 16q12 0 13 15Q7 30 6 16" fill="#94e5b2"/><path d="M34 16Q22 16 21 31Q33 30 34 16" fill="#fff"/></svg>Outreach Desk</div>
+  <nav aria-label="Sections"><button data-do="register" aria-current="page"><i data-icon="list"></i>Register</button><button data-do="summary"><i data-icon="chart"></i>Summary</button></nav>
+  <div class="tools"><button class="subtle" data-do="files"><i data-icon="folder"></i>Files</button>
+  <button class="round" aria-label="Help" title="Help" data-do="help"><i data-icon="help"></i></button></div>
+</div></header>
+<main class="wrap">
+  <div class="titlebar"><div><h1 id="heading">Outreach register</h1><div id="mode"></div></div>
+  <button class="primary" data-do="new"><i data-icon="plus"></i>New report</button></div>
+  <section id="stats" aria-label="Report totals"></section>
+  <div class="filters" role="search">
+    <label class="search"><i data-icon="search"></i><input id="q" type="search" aria-label="Search reports" placeholder="Search reports" autocomplete="off"></label>
+    <select id="year" aria-label="Year"></select>
+    <select id="region" aria-label="State or region"></select>
+    <select id="status" aria-label="Review status"><option value="">All statuses</option><option value="draft">Draft</option><option value="reviewed">Reviewed</option></select>
+    <button id="export" data-do="export"><i data-icon="download"></i>Export</button>
+  </div>
+  <div id="filterMessage" hidden></div>
+  <section id="content" aria-label="Reports"></section>
+  <footer><span><i data-icon="shield"></i>Offline in this tab</span><span id="saveStatus"></span></footer>
+</main>
+<noscript>Open this file in a browser with JavaScript enabled to use Outreach Desk.</noscript>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<input id="upload" type="file" accept="application/json,.json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="printArea" aria-label="Print preview"></section>
+<script>
+'use strict';
+(()=>{
+/*CORE*/
+const examples=/*SAMPLES*/;
+/*APP*/
+})();
+</script>
+</body>
+</html>

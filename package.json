@@ -1,0 +1,15 @@
+{
+  "name": "outreach-desk",
+  "version": "0.1.0",
+  "description": "An offline event register and reusable reporting functions for volunteer teams.",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:HugsofGod/outreach-desk",
+  "type": "module",
+  "engines": {"node": ">=18"},
+  "exports": "./src/core.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  }
+}
